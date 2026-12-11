@@ -26,7 +26,7 @@ curl -X POST -u 'admin@kestra.io:Admin1234!' http://localhost:8090/api/v1/flows/
 - [x] 2.3 Load taxi data to Postgres (`04`)
 - [x] 2.3 Scheduling and backfills (`05`)
 - [x] 2.4 GCP setup + load to GCS/BigQuery (`06`–`09`)
-- [ ] 2.5 AI Copilot + RAG (`10`–`11`)
+- [x] 2.5 AI Copilot + RAG (`10`–`11`) — RAG answered with real Kestra 1.1 features; without RAG it guessed
 - [x] Homework (`cohorts/2027/homework/02-workflow-orchestration`), see below
 
 ## Homework
