@@ -27,7 +27,37 @@ curl -X POST -u 'admin@kestra.io:Admin1234!' http://localhost:8090/api/v1/flows/
 - [x] 2.3 Scheduling and backfills (`05`)
 - [x] 2.4 GCP setup + load to GCS/BigQuery (`06`–`09`)
 - [ ] 2.5 AI Copilot + RAG (`10`–`11`)
-- [ ] Homework (`cohorts/2027/homework/02-workflow-orchestration`)
+- [x] Homework (`cohorts/2027/homework/02-workflow-orchestration`), see below
+
+## Homework
+
+Loaded green and yellow taxi data for 2020 and Jan–Jul 2021 into BigQuery with one backfill per taxi type on `09_gcp_taxi_scheduled` (38 runs). Row counts come from [`flows/homework_counts.yaml`](flows/homework_counts.yaml).
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Uncompressed size of `yellow_tripdata_2020-12.csv` | **128.3 MiB** (134,481,400 bytes) |
+| 2 | Rendered `file` for green / 2020 / 04 | **`green_tripdata_2020-04.csv`** |
+| 3 | Yellow taxi rows, all of 2020 | **24,648,499** |
+| 4 | Green taxi rows, all of 2020 | **1,734,051** |
+| 5 | Yellow taxi rows, March 2021 | **1,925,152** |
+| 6 | Schedule trigger in New York time | **`timezone: America/New_York`** |
+
+Query used for Q3–Q5:
+
+```sql
+SELECT 'yellow' AS taxi, filename, COUNT(*) AS row_count
+FROM `<project>.zoomcamp.yellow_tripdata`
+WHERE filename LIKE 'yellow_tripdata_2020-%' OR filename = 'yellow_tripdata_2021-03.csv'
+GROUP BY taxi, filename
+UNION ALL
+SELECT 'green', filename, COUNT(*)
+FROM `<project>.zoomcamp.green_tripdata`
+WHERE filename LIKE 'green_tripdata_2020-%'
+GROUP BY 1, 2
+ORDER BY 1, 2;
+```
+
+Yellow trips fell from 6.4 million in January 2020 to 238,000 in April 2020, the COVID lockdown.
 
 ## What I built
 
